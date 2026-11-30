@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMOOTHCAM v5.0</string>
+    <string name="edition_label">Phiên bản Liquid Glass • Android 8.0 – 16</string>
+
+    <!-- First-Launch Hardware Audit -->
+    <string name="audit_title">Kiểm Tra Phần Cứng Lần Đầu</string>
+    <string name="audit_subtitle">Đang tối ưu cảm biến Camera2, bộ mã hóa video và shader Liquid Glass cho máy của bạn</string>
+    <string name="audit_stage_cpu">Đang kiểm tra CPU &amp; Đồ họa…</string>
+    <string name="audit_stage_ram">Đang đánh giá RAM &amp; Bộ nhớ…</string>
+    <string name="audit_stage_gyro">Đang hiệu chuẩn Con quay hồi chuyển…</string>
+    <string name="audit_stage_lenses">Đang ánh xạ ống kính (0.6x / 1x / 2x)…</string>
+    <string name="audit_result_ai">Đã mở khóa Full AI (Cấu hình Flagship)</string>
+    <string name="audit_result_lite">Đã bật Chế độ Lite (Mượt mà &amp; Tiết kiệm pin)</string>
+
+    <!-- 8 Camera Modes -->
+    <string name="mode_timelapse">Time-Lapse</string>
+    <string name="mode_slomo">Quay Chậm</string>
+    <string name="mode_cinematic">Điện Ảnh</string>
+    <string name="mode_video">Video</string>
+    <string name="mode_photo">Ảnh</string>
+    <string name="mode_portrait">Chân Dung</string>
+    <string name="mode_pro">Chuyên Nghiệp</string>
+    <string name="mode_filter">Bộ Lọc</string>
+
+    <!-- Stabilization -->
+    <string name="stab_off">Tắt Chống Rung</string>
+    <string name="stab_ois_eis">OIS / EIS</string>
+    <string name="stab_soft_eis">Soft EIS</string>
+    <string name="stab_horizon_45">Khóa ±45°</string>
+    <string name="stab_horizon_360">Khóa 360°</string>
+
+    <!-- Top Controls & HUD -->
+    <string name="flash_on">Bật Đèn</string>
+    <string name="flash_off">Tắt Đèn</string>
+    <string name="hdr_auto">3-HDR Tự Động</string>
+    <string name="hdr_off">Tắt HDR</string>
+    <string name="pro_target_photo">Chụp Ảnh Pro</string>
+    <string name="pro_target_video">Quay Video Pro</string>
+    <string name="toast_photo_saved">Đã lưu vào DCIM/SmoothCam</string>
+    <string name="toast_video_saved">Đã lưu video vào Thư viện</string>
+
+    <!-- Library -->
+    <string name="library_title">Thư Viện SmoothCam</string>
+    <string name="library_empty">Chưa có ảnh hoặc video nào. Hãy chụp bức ảnh đầu tiên với Liquid Glass!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Cài Đặt</string>
+    <string name="settings_section_engine">Phần Cứng &amp; Bộ Xử Lý</string>
+    <string name="settings_ai_tier">Chế độ Xử Lý AI Đầy Đủ</string>
+    <string name="settings_default_stab">Chống Rung Mặc Định</string>
+    <string name="settings_zoom_curve">Đường Cong Vòng Zoom</string>
+    <string name="settings_section_glass">Giao Diện Liquid Glass</string>
+    <string name="settings_glass_clarity">Độ Trong Suốt &amp; Kính Mờ</string>
+    <string name="settings_section_assist">Công Cụ Hỗ Trợ &amp; Watermark</string>
+    <string name="settings_grid">Lưới Bố Cục 3x3</string>
+    <string name="settings_leveler">Cân Bằng Chân Trời (Waterpass)</string>
+    <string name="settings_histogram">Biểu Đồ Độ Sáng Trực Tiếp</string>
+    <string name="settings_watermark">Khung Watermark Liquid Glass</string>
+    <string name="settings_language">Ngôn ngữ / Language</string>
+    <string name="lang_vi">Tiếng Việt</string>
+    <string name="lang_en">English</string>
+    <string name="settings_reaudit">Chạy Lại Kiểm Tra Phần Cứng</string>
+    <string name="settings_diagnostics">Báo Cáo Khả Năng Camera</string>
+    <string name="settings_updates">Cập Nhật Phần Mềm (iOS Style)</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">Báo Cáo Cảm Biến Camera</string>
+    <string name="diag_export_btn">Xuất Báo Cáo Chi Tiết</string>
+
+    <!-- Update Center & Credits -->
+    <string name="update_title">Cập Nhật Phần Mềm</string>
+    <string name="update_status">SmoothCam đã ở phiên bản mới nhất</string>
+    <string name="update_version_meta">SmoothCam v5.0 • Liquid Glass • ±68 MB • 07/12/2026</string>
+    <string name="update_whats_new">Có Gì Mới Ở v5.0</string>
+    <string name="update_changelog">• Giao diện kính lỏng SDF QWEA0 Liquid Glass chuẩn iOS\n• Camera2 đầy đủ OIS/EIS phần cứng, Soft EIS &amp; Khóa chân trời 360°\n• Đủ 8 chế độ: Time-Lapse (2x–60x), Slo-Mo (120/240fps), Cinematic (f/1.4–f/16.0), Video (4K60 / 0.6x), Photo (3-Shot HDR &amp; Live Motion), Portrait, Pro (Ảnh &amp; Video), Filter\n• Kiểm tra phần cứng lần đầu tự tối ưu AI Flagship hoặc Lite</string>
+    <string name="update_telegram_group">Nhóm Telegram (t.me/smoothcam1)</string>
+    <string name="update_telegram_channel">Kênh Cập Nhật (t.me/smoothcam)</string>
+    <string name="credits_title">Thông Tin &amp; Đội Ngũ Phát Triển</string>
+    <string name="credits_body">Tạo bởi: EllioWz • AmiaXf\nCảm ơn đặc biệt: fatzz_ellxiaomi • dyraa76_\nNgười ủng hộ: tinzmifans • raaphhg99u\n\n© 2026 SmoothCam v5.0 (Liquid Glass) — EllioWz &amp; AmiaXf</string>
+</resources>

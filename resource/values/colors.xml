@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sc_obsidian_bg">#06090F</color>
+    <color name="sc_obsidian_surface">#0C121D</color>
+    <color name="sc_silver_text">#F1F5F9</color>
+    <color name="sc_silver_muted">#94A3B8</color>
+    <color name="sc_silver_glass_tint">#24E2ECF5</color>
+    <color name="sc_silver_border">#44E2ECF5</color>
+    <color name="sc_cyan_accent">#22D3EE</color>
+    <color name="sc_cyan_soft">#3322D3EE</color>
+    <color name="sc_recording_red">#EF4444</color>
+</resources>

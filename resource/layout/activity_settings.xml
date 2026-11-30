@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sc_obsidian_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.example.liquidglass.LiquidGlassView
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:paddingHorizontal="12dp"
+            app:cornerRadius="28dp"
+            app:glassMaterial="regular">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageButton
+                    android:id="@+id/btnBackSettings"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Back"
+                    android:src="@drawable/ic_back" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/settings_title"
+                    android:textColor="@color/sc_silver_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.example.liquidglass.LiquidGlassView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/settings_section_engine"
+            android:textColor="@color/sc_cyan_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchAiTier"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/settings_ai_tier"
+            android:textColor="@color/sc_silver_text" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/settings_default_stab"
+                android:textColor="@color/sc_silver_text" />
+            <Button
+                android:id="@+id/btnDefaultStab"
+                style="@style/SmoothCamPillButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:textColor="@color/sc_cyan_accent" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/settings_zoom_curve"
+                android:textColor="@color/sc_silver_text" />
+            <Button
+                android:id="@+id/btnZoomCurve"
+                style="@style/SmoothCamPillButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:textColor="@color/sc_cyan_accent" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/settings_section_glass"
+            android:textColor="@color/sc_cyan_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/settings_glass_clarity"
+                android:textColor="@color/sc_silver_text" />
+            <TextView
+                android:id="@+id/txtGlassClarityVal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="78%"
+                android:textColor="@color/sc_cyan_accent" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/seekGlassClarity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="78"
+            android:progressTint="@color/sc_cyan_accent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/settings_section_assist"
+            android:textColor="@color/sc_cyan_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchGrid"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/settings_grid"
+            android:textColor="@color/sc_silver_text" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchLeveler"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/settings_leveler"
+            android:textColor="@color/sc_silver_text" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchHistogram"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/settings_histogram"
+            android:textColor="@color/sc_silver_text" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchWatermark"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/settings_watermark"
+            android:textColor="@color/sc_silver_text" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/settings_language"
+                android:textColor="@color/sc_silver_text" />
+            <Button
+                android:id="@+id/btnSettingsLanguage"
+                style="@style/SmoothCamPillButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:textColor="@color/sc_cyan_accent" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnRerunAudit"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/sc_obsidian_surface"
+            android:text="@string/settings_reaudit"
+            android:textColor="@color/sc_silver_text" />
+
+        <Button
+            android:id="@+id/btnOpenDiagnostics"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/sc_obsidian_surface"
+            android:text="@string/settings_diagnostics"
+            android:textColor="@color/sc_cyan_accent" />
+
+        <Button
+            android:id="@+id/btnOpenUpdateCenter"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/sc_obsidian_surface"
+            android:text="@string/settings_updates"
+            android:textColor="@color/sc_silver_text" />
+    </LinearLayout>
+</ScrollView>

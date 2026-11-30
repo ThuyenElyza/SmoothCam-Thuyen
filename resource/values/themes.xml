@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SmoothCam.LiquidGlass" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/sc_obsidian_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/sc_obsidian_bg</item>
+        <item name="colorPrimary">@color/sc_cyan_accent</item>
+        <item name="colorOnPrimary">@color/sc_obsidian_bg</item>
+        <item name="colorSurface">@color/sc_obsidian_surface</item>
+        <item name="colorOnSurface">@color/sc_silver_text</item>
+    </style>
+
+    <style name="SmoothCamPillButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/sc_silver_text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingHorizontal">10dp</item>
+    </style>
+</resources>

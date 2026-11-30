@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMOOTHCAM v5.0</string>
+    <string name="edition_label">Liquid Glass Edition • Android 8.0 – 16</string>
+
+    <!-- First-Launch Hardware Audit -->
+    <string name="audit_title">First-Launch Hardware Audit</string>
+    <string name="audit_subtitle">Tuning Camera2 sensors, encoders, and Liquid Glass shaders for your phone</string>
+    <string name="audit_stage_cpu">Checking Processor &amp; Graphics…</string>
+    <string name="audit_stage_ram">Evaluating RAM &amp; Memory Budget…</string>
+    <string name="audit_stage_gyro">Calibrating Motion &amp; Gyro Sensors…</string>
+    <string name="audit_stage_lenses">Mapping Lenses (0.6x / 1x / 2x) &amp; Encoders…</string>
+    <string name="audit_result_ai">Full AI Features Unlocked (Flagship Tier)</string>
+    <string name="audit_result_lite">Lite Mode Enabled (Smooth &amp; Battery-Friendly)</string>
+
+    <!-- 8 Camera Modes -->
+    <string name="mode_timelapse">Time-Lapse</string>
+    <string name="mode_slomo">Slo-Mo</string>
+    <string name="mode_cinematic">Cinematic</string>
+    <string name="mode_video">Video</string>
+    <string name="mode_photo">Photo</string>
+    <string name="mode_portrait">Portrait</string>
+    <string name="mode_pro">Pro</string>
+    <string name="mode_filter">Filter</string>
+
+    <!-- Stabilization -->
+    <string name="stab_off">Stab Off</string>
+    <string name="stab_ois_eis">OIS / EIS</string>
+    <string name="stab_soft_eis">Soft EIS</string>
+    <string name="stab_horizon_45">Lock ±45°</string>
+    <string name="stab_horizon_360">Lock 360°</string>
+
+    <!-- Top Controls & HUD -->
+    <string name="flash_on">Flash On</string>
+    <string name="flash_off">Flash Off</string>
+    <string name="hdr_auto">3-HDR Auto</string>
+    <string name="hdr_off">HDR Off</string>
+    <string name="pro_target_photo">Target: Photo</string>
+    <string name="pro_target_video">Target: Video</string>
+    <string name="toast_photo_saved">Saved to DCIM/SmoothCam</string>
+    <string name="toast_video_saved">Video saved to Library</string>
+
+    <!-- Library -->
+    <string name="library_title">SmoothCam Library</string>
+    <string name="library_empty">No photos or videos captured yet. Take your first shot with Liquid Glass!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_engine">Hardware Audit &amp; Engine</string>
+    <string name="settings_ai_tier">Full AI Processing Mode</string>
+    <string name="settings_default_stab">Default Stabilization</string>
+    <string name="settings_zoom_curve">Zoom Wheel Curve</string>
+    <string name="settings_section_glass">Liquid Glass Experience</string>
+    <string name="settings_glass_clarity">Glass Translucency &amp; Clarity</string>
+    <string name="settings_section_assist">Assistive Tools &amp; Watermark</string>
+    <string name="settings_grid">Composition Grid Guides</string>
+    <string name="settings_leveler">Tilt Leveler (Waterpass)</string>
+    <string name="settings_histogram">Live Luminance Histogram</string>
+    <string name="settings_watermark">Liquid Glass Watermark</string>
+    <string name="settings_language">Language / Ngôn ngữ</string>
+    <string name="lang_vi">Tiếng Việt</string>
+    <string name="lang_en">English</string>
+    <string name="settings_reaudit">Re-run Hardware Audit</string>
+    <string name="settings_diagnostics">Camera Capability Report</string>
+    <string name="settings_updates">Software Update (iOS Style)</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">Camera Capability Report</string>
+    <string name="diag_export_btn">Export Full Sensor Report</string>
+
+    <!-- Update Center & Credits -->
+    <string name="update_title">Software Update</string>
+    <string name="update_status">Your SmoothCam is up to date</string>
+    <string name="update_version_meta">SmoothCam v5.0 • Liquid Glass Edition • ±68 MB • Dec 7, 2026</string>
+    <string name="update_whats_new">What\'s New in v5.0</string>
+    <string name="update_changelog">• Native QWEA0 Liquid Glass SDF Refraction UI\n• Full Camera2 Hardware OIS/EIS, Soft EIS &amp; 360° Horizon Lock\n• 8 Complete Modes: Time-Lapse (2x–60x), Slo-Mo (120/240fps), Cinematic (f/1.4–f/16.0), Video (4K60 / 0.6x), Photo (3-Shot HDR &amp; Live Motion), Portrait, Pro (Photo &amp; Video), Filter\n• First-Launch Hardware Audit (AI Flagship &amp; Lite modes)</string>
+    <string name="update_telegram_group">Join Telegram Group (t.me/smoothcam1)</string>
+    <string name="update_telegram_channel">Update Channel (t.me/smoothcam)</string>
+    <string name="credits_title">About &amp; Official Credits</string>
+    <string name="credits_body">Created by: EllioWz • AmiaXf\nSpecial Thanks: fatzz_ellxiaomi • dyraa76_\nOur Supporters: tinzmifans • raaphhg99u\n\n© 2026 SmoothCam v5.0 (Liquid Glass) — EllioWz &amp; AmiaXf</string>
+</resources>

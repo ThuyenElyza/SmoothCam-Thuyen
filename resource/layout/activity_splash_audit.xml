@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sc_obsidian_bg"
+    android:padding="24dp">
+
+    <ImageView
+        android:id="@+id/imgSplashLogo"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginTop="48dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_smoothcam_logo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtSplashTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/app_name"
+        android:textColor="@color/sc_silver_text"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgSplashLogo" />
+
+    <TextView
+        android:id="@+id/txtSplashEdition"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/edition_label"
+        android:textColor="@color/sc_cyan_accent"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtSplashTitle" />
+
+    <com.example.liquidglass.LiquidGlassView
+        android:id="@+id/glassAuditCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:padding="20dp"
+        app:adaptiveTint="true"
+        app:bevelWidth="36dp"
+        app:cornerRadius="28dp"
+        app:dispersionStrength="0.35"
+        app:glassMaterial="regular"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtSplashEdition"
+        app:refractionHeight="18dp"
+        app:sensorHighlight="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/audit_title"
+                android:textColor="@color/sc_silver_text"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/audit_subtitle"
+                android:textColor="@color/sc_silver_muted"
+                android:textSize="12sp" />
+
+            <ProgressBar
+                android:id="@+id/progressAudit"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="16dp"
+                android:max="100"
+                android:progress="10"
+                android:progressTint="@color/sc_cyan_accent" />
+
+            <TextView
+                android:id="@+id/txtAuditStage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/audit_stage_cpu"
+                android:textColor="@color/sc_cyan_accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtCpuDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="monospace"
+                android:text="CPU / GPU: Scanning…"
+                android:textColor="@color/sc_silver_text"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtRamDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="RAM Budget: Waiting…"
+                android:textColor="@color/sc_silver_text"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtGyroDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="Gyroscope &amp; Horizon Lock: Waiting…"
+                android:textColor="@color/sc_silver_text"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtLensDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="Camera2 Lenses &amp; Encoders: Waiting…"
+                android:textColor="@color/sc_silver_text"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtAuditTier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text=""
+                android:textColor="@color/sc_cyan_accent"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.example.liquidglass.LiquidGlassView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

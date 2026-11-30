@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sc_obsidian_bg">
+
+    <!-- Real-time OpenGL ES Camera2 Viewfinder Surface -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glViewfinder"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Composition Grid, Waterpass Leveler, Face Tracking, Focus Ring, Luminance Histogram -->
+    <com.smoothcam.liquidglass.ui.view.ViewfinderOverlayView
+        android:id="@+id/viewfinderOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Top Liquid Glass Control Capsule -->
+    <com.example.liquidglass.LiquidGlassView
+        android:id="@+id/glassTopBar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginTop="40dp"
+        android:paddingHorizontal="10dp"
+        app:adaptiveTint="true"
+        app:bevelWidth="28dp"
+        app:cornerRadius="28dp"
+        app:dispersionStrength="0.28"
+        app:glassMaterial="clear"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:refractionHeight="14dp"
+        app:sensorHighlight="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnFlash"
+                style="@style/SmoothCamPillButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="@string/flash_off" />
+
+            <Button
+                android:id="@+id/btnHdr"
+                style="@style/SmoothCamPillButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="@string/hdr_auto" />
+
+            <Button
+                android:id="@+id/btnStabCycle"
+                style="@style/SmoothCamPillButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="@string/stab_ois_eis"
+                android:textColor="@color/sc_cyan_accent" />
+
+            <Button
+                android:id="@+id/btnLangToggle"
+                style="@style/SmoothCamPillButton"
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:text="VI"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnUpdates"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/update_title"
+                android:src="@drawable/ic_update" />
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/settings_title"
+                android:src="@drawable/ic_settings" />
+        </LinearLayout>
+    </com.example.liquidglass.LiquidGlassView>
+
+    <!-- Active Mode & Recording Timer Readout -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/glassTopBar">
+
+        <TextView
+            android:id="@+id/txtModeBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:text="@string/mode_photo"
+            android:textColor="@color/sc_silver_text"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtRecTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="monospace"
+            android:text="00:00"
+            android:textColor="@color/sc_recording_red"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Mode-Specific Contextual Liquid Glass Sub-Panel -->
+    <com.example.liquidglass.LiquidGlassView
+        android:id="@+id/glassSubPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="10dp"
+        android:padding="10dp"
+        app:adaptiveTint="true"
+        app:bevelWidth="24dp"
+        app:cornerRadius="22dp"
+        app:glassMaterial="regular"
+        app:layout_constraintBottom_toTopOf="@id/lensZoomDock"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:sensorHighlight="true">
+
+        <LinearLayout
+            android:id="@+id/modeSubPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Time-Lapse 2x-60x -->
+            <LinearLayout
+                android:id="@+id/panelTimeLapse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <Button android:id="@+id/btnTl2x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="2x" />
+                <Button android:id="@+id/btnTl5x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="5x" />
+                <Button android:id="@+id/btnTl10x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="10x" />
+                <Button android:id="@+id/btnTl15x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="15x" />
+                <Button android:id="@+id/btnTl30x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="30x" />
+                <Button android:id="@+id/btnTl60x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="60x" />
+            </LinearLayout>
+
+            <!-- Slo-Mo 120 / 240 FPS -->
+            <LinearLayout
+                android:id="@+id/panelSloMo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <Button android:id="@+id/btnSloMo120" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="120 FPS" />
+                <Button android:id="@+id/btnSloMo240" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="240 FPS" />
+            </LinearLayout>
+
+            <!-- Cinematic & Portrait Virtual Aperture f/1.4 - f/16.0 -->
+            <LinearLayout
+                android:id="@+id/panelCinematic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/txtApertureValue"
+                    android:layout_width="56dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="f/1.8"
+                    android:textColor="@color/sc_cyan_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <SeekBar
+                    android:id="@+id/seekAperture"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="100"
+                    android:progress="5"
+                    android:progressTint="@color/sc_cyan_accent"
+                    android:thumbTint="@color/sc_silver_text" />
+            </LinearLayout>
+
+            <!-- Video 1080p / 4K -->
+            <LinearLayout
+                android:id="@+id/panelVideo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <Button android:id="@+id/btnRes1080" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="1080p • 60" />
+                <Button android:id="@+id/btnRes4K" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="4K • 60 FPS" />
+            </LinearLayout>
+
+            <!-- Photo Aspect Ratios -->
+            <LinearLayout
+                android:id="@+id/panelPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <Button android:id="@+id/btnRatio43" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="4:3" />
+                <Button android:id="@+id/btnRatio169" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="16:9" />
+                <Button android:id="@+id/btnRatio11" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="1:1" />
+                <Button android:id="@+id/btnRatioFull" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="Full" />
+            </LinearLayout>
+
+            <!-- Pro Manual Photo & Video -->
+            <LinearLayout
+                android:id="@+id/panelPro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/txtProReadout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="monospace"
+                        android:text="ISO 400 • 1/250s • 5500K"
+                        android:textColor="@color/sc_cyan_accent"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btnProPhotoVideo"
+                        style="@style/SmoothCamPillButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="@string/pro_target_photo" />
+                </LinearLayout>
+                <SeekBar
+                    android:id="@+id/seekProIso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="100"
+                    android:progress="10"
+                    android:progressTint="@color/sc_cyan_accent" />
+            </LinearLayout>
+
+            <!-- Filter Presets -->
+            <LinearLayout
+                android:id="@+id/panelFilter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <Button android:id="@+id/btnFilterAuth" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="Authentic" />
+                <Button android:id="@+id/btnFilterWarm" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="Warm Sunset" />
+                <Button android:id="@+id/btnFilterCool" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="Cool Glass" />
+                <Button android:id="@+id/btnFilterFilm" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="Classic Film" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.example.liquidglass.LiquidGlassView>
+
+    <!-- Lens Switcher (0.6x / 1x / 2x) + Circular Zoom Wheel -->
+    <LinearLayout
+        android:id="@+id/lensZoomDock"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/glassBottomDeck"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnLens06x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="0.6x" />
+            <Button android:id="@+id/btnLens1x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="1x" android:textColor="@color/sc_cyan_accent" />
+            <Button android:id="@+id/btnLens2x" style="@style/SmoothCamPillButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="2x" />
+            <TextView
+                android:id="@+id/txtZoomBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="monospace"
+                android:text="1.0x"
+                android:textColor="@color/sc_silver_text"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <com.smoothcam.liquidglass.ui.view.CircularZoomWheelView
+            android:id="@+id/circularZoomWheel"
+            android:layout_width="280dp"
+            android:layout_height="44dp" />
+    </LinearLayout>
+
+    <!-- Bottom Liquid Glass Mode Carousel & Shutter Deck -->
+    <com.example.liquidglass.LiquidGlassView
+        android:id="@+id/glassBottomDeck"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="20dp"
+        android:paddingVertical="12dp"
+        app:adaptiveTint="true"
+        app:bevelWidth="32dp"
+        app:cornerRadius="32dp"
+        app:dispersionStrength="0.32"
+        app:glassMaterial="regular"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:sensorHighlight="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/modeCarouselContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="76dp"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="28dp">
+
+                <FrameLayout
+                    android:id="@+id/btnLibraryCard"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@color/sc_obsidian_surface">
+                    <ImageView
+                        android:id="@+id/imgLibraryThumb"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/library_title"
+                        android:scaleType="centerCrop" />
+                </FrameLayout>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/btnShutter"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_shutter_ring"
+                    android:contentDescription="@string/mode_photo" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/btnSwitchCam"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Switch Camera"
+                    android:src="@drawable/ic_switch_cam" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.example.liquidglass.LiquidGlassView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
